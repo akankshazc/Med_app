@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>
+        {% if title %}
+        MedApp - {{ title }}
+        {% else %}
+        MedApp
+        {% endif %}
+    </title>
+</head>
+
+<body>
+    {% block content %}
+    {% endblock content %}
+</body>
+
+</html>
