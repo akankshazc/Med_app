@@ -1,10 +1,12 @@
-from fastapi import FastAPI, Request, Depends, status, HTTPException
+from fastapi import FastAPI, Request, Depends, status, HTTPException, Response
 from fastapi.templating import Jinja2Templates
+from fastapi.security.oauth2 import OAuth2PasswordRequestForm
 from database import get_db
 from models import User
 from sqlalchemy.orm import Session
-from utils import hash
-from schemas import UserCreate, UserOut
+from utils import hash, verify
+from schemas import UserCreate, UserOut, Token
+# from oauth2 import create_access_token
 
 app = FastAPI()
 
@@ -14,22 +16,6 @@ templates = Jinja2Templates(directory="templates")
 @app.get("/", name="home")
 def home(request: Request):
     return templates.TemplateResponse(request, "home.html", {"title": "Home"})
-
-
-@app.get("/test-db")
-def test_db(db: Session = Depends(get_db)):
-    return db.query(User).first()
-
-
-@app.post("/create-test-user")
-def create(db: Session = Depends(get_db)):
-    hashed = hash('abc')
-    u = User(id=1, first_name="test", last_name="test",
-             sex='F', email="test@test.com",
-             password_hashed=hashed)
-    db.add(u)
-    db.commit()
-    return u
 
 
 @app.post("/signup", status_code=status.HTTP_201_CREATED, response_model=UserOut)
@@ -54,3 +40,28 @@ def get_user(id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,
                             detail=f"User with id {id} does not exist")
     return user
+
+
+# @app.post('/login', response_model=Token)
+# def login(user_credentials: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
+
+#     user = db.query(User).filter(
+#         User.email == user_credentials.username
+#     ).first()
+
+#     if not user:
+#         raise HTTPException(
+#             status_code=status.HTTP_403_FORBIDDEN, detail=f"Invalid Credentials"
+#         )
+
+#     if not verify(user_credentials.password, user.password_hashed):
+#         raise HTTPException(
+#             status_code=status.HTTP_403_FORBIDDEN, detail=f"Invalid Credentials"
+#         )
+
+#     # create a token
+#     # return a token
+
+#     access_token = create_access_token(data={"user_id": user.id})
+
+#     return {"access_token": access_token, "token_type": "bearer"}
