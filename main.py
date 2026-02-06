@@ -42,26 +42,26 @@ def get_user(id: int, db: Session = Depends(get_db)):
     return user
 
 
-# @app.post('/login', response_model=Token)
-# def login(user_credentials: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
+@app.post('/login', response_model=Token)
+def login(user_credentials: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
 
-#     user = db.query(User).filter(
-#         User.email == user_credentials.username
-#     ).first()
+    user = db.query(User).filter(
+        User.email == user_credentials.username
+    ).first()
 
-#     if not user:
-#         raise HTTPException(
-#             status_code=status.HTTP_403_FORBIDDEN, detail=f"Invalid Credentials"
-#         )
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN, detail=f"Invalid Credentials"
+        )
 
-#     if not verify(user_credentials.password, user.password_hashed):
-#         raise HTTPException(
-#             status_code=status.HTTP_403_FORBIDDEN, detail=f"Invalid Credentials"
-#         )
+    if not verify(user_credentials.password, user.password_hashed):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN, detail=f"Invalid Credentials"
+        )
 
-#     # create a token
-#     # return a token
+    # create a token
+    # return a token
 
-#     access_token = create_access_token(data={"user_id": user.id})
+    access_token = create_access_token(data={"user_id": user.id})
 
-#     return {"access_token": access_token, "token_type": "bearer"}
+    return {"access_token": access_token, "token_type": "bearer"}
