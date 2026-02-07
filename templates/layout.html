@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
     <title>
         {% if title %}
         MedApp - {{ title }}
@@ -9,9 +10,13 @@
         MedApp
         {% endif %}
     </title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 
 <body>
+    <nav>
+        <a href="/">Home</a>
+    </nav>
     {% block content %}
     {% endblock content %}
 </body>
